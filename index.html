@@ -75,7 +75,14 @@ section{padding:88px 0;position:relative;overflow-x:clip}
 .pol{background:#FBF8F3;padding:10px 10px 38px;box-shadow:0 10px 24px rgba(89,70,62,.18);position:relative;margin:0}
 .pol img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--oat)}
 .pol figcaption{position:absolute;left:10px;right:10px;bottom:9px;font:italic 500 15px/1.2 var(--serif);color:var(--choco);text-align:center}
-.pol::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(205,191,174,.75);transform:rotate(-3deg)}
+.pol::before{content:"";position:absolute;top:-12px;left:50%;width:88px;height:26px;margin-left:-44px;transform:rotate(-3deg);
+  /* скотч: матовая бумажная лента с лёгкими волокнами, бликом и надорванными концами */
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.05) 40%,rgba(110,90,70,.10)),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 3px,rgba(120,100,80,.05) 3px 4px,transparent 4px 7px),
+    rgba(206,191,170,.9);
+  box-shadow:0 1px 3px rgba(89,70,62,.15);
+  clip-path:polygon(2% 0,98% 0,100% 12%,97.5% 25%,100% 38%,97.5% 52%,100% 66%,97.5% 80%,100% 92%,98% 100%,2% 100%,0 90%,2.5% 76%,0 62%,2.5% 48%,0 34%,2.5% 20%,0 8%)}
 .pol.wide img{aspect-ratio:3/2}.pol.sq img{aspect-ratio:1/1}
 .pair{position:relative;padding-bottom:90px}.pair .sq{position:absolute;right:-8px;bottom:0;width:46%}
 .tl{transform:rotate(-4deg)}.tr{transform:rotate(3.5deg)}.ts{transform:rotate(-1.5deg)}
@@ -87,12 +94,14 @@ section{padding:88px 0;position:relative;overflow-x:clip}
 .nav{display:flex;gap:22px}
 .nav a{color:var(--graphite);text-decoration:none;font-size:16px;padding:10px 0}
 .nav a:hover{color:var(--cranberry)}
+.nav a.is-active{color:var(--cranberry);box-shadow:inset 0 -2px 0 var(--cranberry)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border-radius:2px;background:var(--cranberry);color:#fff;font:600 15px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:0}
 .btn:hover{background:var(--wine);color:#fff}
 .btn-sm{min-height:44px;padding:10px 18px;font-size:13px}
 @media (max-width:900px){
   html{scroll-padding-top:118px}
-  .top .wrap{flex-wrap:wrap;gap:0 16px;min-height:56px}
+  .top .wrap{flex-wrap:wrap;gap:0 16px;min-height:56px;padding-top:10px}
+  .top .btn-sm{margin-bottom:10px}
   .nav{order:3;width:calc(100% + 40px);margin:0 -20px;padding:0 20px;gap:22px;overflow-x:auto;white-space:nowrap;border-top:1px solid var(--oat);scrollbar-width:none}
   .nav::-webkit-scrollbar{display:none}
   .nav a{font-size:15px;padding:11px 0;flex:none}
@@ -110,7 +119,7 @@ section{padding:88px 0;position:relative;overflow-x:clip}
 .hero-pics .p1{width:84%;margin:0 auto}
 .hero-pics .p1 img{aspect-ratio:800/920}
 @media (max-width:900px){.hero{padding:20px 0 40px}.hero .wrap{grid-template-columns:1fr;gap:0}.hero .wrap>div:first-child{display:contents}
-  .hero .eyebrow{order:1;margin:0 0 6px;font-size:17px}.hero h1{order:2;margin:0;font-size:clamp(36px,10vw,52px)}
+  .hero .eyebrow{order:1;margin:0 0 6px;font-size:17px}.hero h1{order:2;margin:0;font-size:clamp(46px,16vw,76px);line-height:.98;letter-spacing:0}
   .hero-pics{order:3;margin:22px auto 8px;width:82%;max-width:340px}.hero-pics .p1{width:100%}
   .hero .lead{order:4;font-size:17px;line-height:1.55;margin:18px 0 0}.hero .chips{order:5;margin:16px 0 18px;gap:8px}.hero .chips li{font-size:15px;padding:4px 12px}
   .hero .btn{order:6}.hero .cta-note{order:7}}
@@ -135,11 +144,14 @@ section{padding:88px 0;position:relative;overflow-x:clip}
 .door:hover .pol{transform:rotate(0) scale(1.02)}
 .door h3{margin:22px 0 4px;text-align:center}
 .door p{text-align:center;font-size:16px;margin:0}
+.door .more{display:inline-block;margin-top:10px;color:var(--cranberry);font:600 13px/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px}
+.door .more span{display:inline-block;transition:transform .2s}
+.door:hover .more span{transform:translateX(4px)}
 @media (max-width:900px){.doors{grid-template-columns:1fr;gap:0;margin-top:24px;text-align:left}
   .door{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--oat)}
   .door:first-child{border-top:1px solid var(--oat)}
   .door .pol{padding:5px 5px 5px;transform:none}.door .pol::before{display:none}.door .pol img{aspect-ratio:1/1}
-  .door h3{margin:0 0 2px;text-align:left;font-size:21px;color:var(--cranberry)}.door p{text-align:left;font-size:15px;line-height:1.45}}
+  .door h3{margin:0 0 2px;text-align:left;font-size:21px;color:var(--cranberry)}.door p{text-align:left;font-size:15px;line-height:1.45}.door .more{margin-top:8px;font-size:12px}}
 
 /* блоки аудиторий */
 .aud-head{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:center;margin-bottom:48px}
@@ -317,9 +329,9 @@ footer{padding:32px 0 48px;font-size:15px;border-top:1px solid var(--oat)}
   <div class="wrap center">
     <h2 id="doors-h">С чем можно ко мне обратиться</h2>
     <div class="doors">
-      <a class="door" href="#adults"><figure class="pol wide tl"><img src="images/adults-armchair.webp" alt="" loading="lazy" width="900" height="616"></figure><div><h3>Взрослым</h3><p>Тревога, отношения, потеря себя</p></div></a>
-      <a class="door" href="#kids"><figure class="pol wide ts"><img src="images/kids-table.webp" alt="" loading="lazy" width="900" height="616"></figure><div><h3>Родителям и детям</h3><p>Дети с&nbsp;7&nbsp;лет: игра, рисунок, разговор</p></div></a>
-      <a class="door" href="#teens"><figure class="pol wide tr"><img src="images/teens-headphones.webp" alt="" loading="lazy" width="900" height="616"></figure><div><h3>Подросткам</h3><p>Если тебе от&nbsp;12 до&nbsp;18 лет</p></div></a>
+      <a class="door" href="#adults"><figure class="pol wide tl"><img src="images/adults-armchair.webp" alt="" loading="lazy" width="900" height="616"></figure><div><h3>Взрослым</h3><p>Тревога, отношения, потеря себя</p><span class="more" aria-hidden="true">Подробнее <span>→</span></span></div></a>
+      <a class="door" href="#kids"><figure class="pol wide ts"><img src="images/kids-table.webp" alt="" loading="lazy" width="900" height="616"></figure><div><h3>Родителям и детям</h3><p>Дети с&nbsp;7&nbsp;лет: игра, рисунок, разговор</p><span class="more" aria-hidden="true">Подробнее <span>→</span></span></div></a>
+      <a class="door" href="#teens"><figure class="pol wide tr"><img src="images/teens-headphones.webp" alt="" loading="lazy" width="900" height="616"></figure><div><h3>Подросткам</h3><p>Если тебе от&nbsp;12 до&nbsp;18 лет</p><span class="more" aria-hidden="true">Подробнее <span>→</span></span></div></a>
     </div>
   </div>
 </section>
@@ -522,6 +534,17 @@ var io=new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(!
   e.target.style.animationDelay=Math.min(n++,4)*90+'ms';e.target.classList.add('in');io.unobserve(e.target)})},
   {rootMargin:'0px 0px -6% 0px'});
 items.forEach(function(el){io.observe(el)});
+})();
+</script>
+<script>
+/* подсветка раздела в верхнем меню */
+(function(){if(!('IntersectionObserver' in window))return;var nav=document.querySelector('.nav');if(!nav)return;
+var links={};[].forEach.call(nav.querySelectorAll('a[href^="#"]'),function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s)links[s.id]=a});
+var cur=null;function set(id){if(id===cur)return;cur=id;[].forEach.call(nav.querySelectorAll('a'),function(a){a.classList.remove('is-active');a.removeAttribute('aria-current')});
+  var a=links[id];if(!a)return;a.classList.add('is-active');a.setAttribute('aria-current','true');
+  if(nav.scrollWidth>nav.clientWidth){var l=a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2;nav.scrollTo?nav.scrollTo({left:l,behavior:'smooth'}):nav.scrollLeft=l}}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(links[e.target.id]?e.target.id:null)})},{rootMargin:'-45% 0px -50% 0px'});
+[].forEach.call(document.querySelectorAll('main > section'),function(sec){io.observe(sec)});
 })();
 </script>
 </body>
