@@ -237,7 +237,21 @@ footer{padding:32px 0 48px;font-size:15px;border-top:1px solid var(--oat)}
   .mobile-cta.show{opacity:1;visibility:visible;transform:none}
   footer{padding-bottom:96px}
 }
+
+/* моушн: полароиды мягко ложатся на место, блоки тихо проявляются при прокрутке.
+   Только transform и opacity, по одному разу. При «Уменьшении движения» класс .motion не ставится и всё видно сразу. */
+@media (prefers-reduced-motion:no-preference){
+  .motion .rv,.motion .pol{opacity:0}
+  .motion .rv.in{animation:rv-up .6s cubic-bezier(.22,.61,.36,1) both}
+  .motion .pol.in{animation:pol-settle .9s cubic-bezier(.22,.61,.36,1) both}
+  .motion .pol.in.alt{animation-name:pol-settle-alt}
+}
+@keyframes rv-up{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes pol-settle{from{opacity:0;translate:0 18px;rotate:-3deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes pol-settle-alt{from{opacity:0;translate:0 18px;rotate:3deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@media print{.motion .rv,.motion .pol{opacity:1!important;animation:none!important}}
 </style>
+<script>/* моушн включается только при поддержке браузером и без «Уменьшения движения» */if('IntersectionObserver' in window&&window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
 </head>
 <body>
 
@@ -492,6 +506,23 @@ footer{padding:32px 0 48px;font-size:15px;border-top:1px solid var(--oat)}
 (function(){var b=document.querySelector('.mobile-cta');if(!b||!('IntersectionObserver' in window)){if(b)b.classList.add('show');return}
 var vis={};var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id||'hero']=e.isIntersecting});b.classList.toggle('show',!vis.hero&&!vis.contacts)});
 io.observe(document.querySelector('.hero .btn'));io.observe(document.getElementById('contacts'))})();
+</script>
+<script>
+(function(){if(!document.documentElement.classList.contains('motion'))return;
+function hasPol(el){return el.classList.contains('pol')||!!el.querySelector('.pol')}
+var items=[];
+[].forEach.call(document.querySelectorAll('main section:not(.hero) .wrap'),function(w){
+  [].forEach.call(w.children,function(c){
+    if(!hasPol(c)){c.classList.add('rv');items.push(c);return}
+    [].forEach.call(c.children,function(g){if(!hasPol(g)){g.classList.add('rv');items.push(g)}});
+  });
+});
+[].forEach.call(document.querySelectorAll('.pol'),function(p,i){if(i%2)p.classList.add('alt');items.push(p)});
+var io=new IntersectionObserver(function(es){var n=0;es.forEach(function(e){if(!e.isIntersecting)return;
+  e.target.style.animationDelay=Math.min(n++,4)*90+'ms';e.target.classList.add('in');io.unobserve(e.target)})},
+  {rootMargin:'0px 0px -6% 0px'});
+items.forEach(function(el){io.observe(el)});
+})();
 </script>
 </body>
 </html>
