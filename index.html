@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Тестовая версия: закрыта от поисковиков. Убрать эту строку при переезде на боевой домен. -->
-<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://masyaaa03-cyber.github.io/sophie-kanina-site/">
+<meta property="og:url" content="https://masyaaa03-cyber.github.io/sophie-kanina-site/">
 <title>Софья Канина — психолог-психоаналитик для взрослых, подростков и детей</title>
 <meta name="description" content="Психоаналитическая терапия для взрослых, подростков и детей с 7 лет. Очно в Санкт-Петербурге и онлайн, 50 минут, 4 000 ₽. Запись в Telegram.">
 <meta property="og:title" content="Софья Канина — психолог-психоаналитик">
@@ -234,15 +234,38 @@ footer{padding:32px 0 48px;font-size:15px;border-top:1px solid var(--oat)}
 .foot span:first-child{margin-right:auto}
 .foot a{color:var(--cranberry);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 
-/* пометки тестовой версии: убрать перед запуском */
-.todo{display:inline-block;background:#FFF1B8;color:#5C4A00;border:1px dashed #B38F00;padding:1px 8px;font:400 15px/1.5 var(--body);font-style:normal;text-transform:none;letter-spacing:0}
-.ph{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(45deg,#E2D9CB,#E2D9CB 12px,#D9CEBE 12px,#D9CEBE 24px);color:var(--graphite);font:400 14px/1.4 var(--body);padding:16px;aspect-ratio:4/5}
-.mobile-cta{display:none}
-@media (max-width:900px){
-  .mobile-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;box-shadow:0 6px 20px rgba(89,70,62,.3);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .25s,visibility .25s}
-  .mobile-cta.show{opacity:1;visibility:visible;transform:none}
-  footer{padding-bottom:96px}
+.hero h1{font-size:clamp(72px,7vw,100px);line-height:1.04;letter-spacing:-.04em}
+.hero h1 span{display:block}
+.hero .eyebrow{display:flex;align-items:center;gap:14px}
+.hero .eyebrow:before{content:"";width:38px;height:1px;background:currentColor}
+.hero-pics:before{content:"";position:absolute;inset:-4% 0 -4% 0;border-radius:50%;background:radial-gradient(ellipse,#bc929455,transparent 71%)}
+.btn{letter-spacing:.015em;text-transform:none;font-size:17px;border-radius:8px}
+.btn-sm{font-size:15px}
+.chips li{border-radius:24px;background:var(--ivory-2)}
+h2,.lead{text-wrap:pretty}
+a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:1050px){.nav{gap:14px}.nav a{font-size:14px}}
+@media(max-width:900px){
+  .hero h1{font-size:clamp(40px,11vw,74px)}
+  .hero h1 span{display:inline}
+  .hero-pics{width:69%;max-width:290px;margin:28px auto 16px}
+  .hero .btn{width:100%}
+  .nav{justify-content:space-between}
 }
+@media(max-width:560px){
+  html{scroll-padding-top:152px}
+  .nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center;padding:0 6px}
+  .nav a{padding:8px 0}
+  .top .wrap{column-gap:4px}
+  .brand{font-size:18px}
+  .btn-sm{padding:8px 12px}
+  .hero .chips li:first-child{flex-basis:100%;text-align:center}
+  .hero .chips li{flex-grow:1;text-align:center}
+  .hero .eyebrow{font-size:16px}
+  .hero h1{font-size:10.7vw;margin-top:4px}
+}
+
+.ph{display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(45deg,#E2D9CB,#E2D9CB 12px,#D9CEBE 12px,#D9CEBE 24px);color:var(--graphite);font:400 14px/1.4 var(--body);padding:16px;aspect-ratio:4/5}
 
 /* моушн: полароиды мягко ложатся на место, блоки тихо проявляются при прокрутке.
    Только transform и opacity, по одному разу. При «Уменьшении движения» класс .motion не ставится и всё видно сразу. */
@@ -280,8 +303,8 @@ footer{padding:32px 0 48px;font-size:15px;border-top:1px solid var(--oat)}
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">( психолог-психоаналитик )</p>
-      <h1 class="caps"><span>Софья</span> <span>Канина</span></h1>
+      <p class="eyebrow">Психолог-психоаналитик</p>
+      <h1><span>Софья</span> <span>Канина</span></h1>
       <p class="lead">Помогаю взрослым, подросткам и детям с&nbsp;7&nbsp;лет разобраться, что <b>мешает</b> жить так, как хочется. Без быстрых советов и готовых техник: вместе ищем, откуда берётся тревога и почему повторяются одни и те же истории.</p>
       <ul class="chips">
         <li>Санкт-Петербург и онлайн</li>
@@ -304,7 +327,7 @@ footer{padding:32px 0 48px;font-size:15px;border-top:1px solid var(--oat)}
       <p class="lead">Я не «чиню» людей. Мы вместе разбираемся, что мешает вам жить так, как хочется.</p>
       <ul class="facts">
         <li>Высшее психологическое образование: Санкт-Петербургский государственный институт психологии и социальной работы, 2025, диплом с&nbsp;отличием</li>
-        <li>Работаю психологом больше 3&nbsp;лет <span class="todo">уточнить: с какого года</span></li>
+        <li>Работаю психологом больше 3&nbsp;лет</li>
         <li>Прохожу личную терапию и супервизию</li>
         <li>В работе с детьми использую арт-терапию и песочную терапию</li>
         <li>Веду долгосрочные групповые и индивидуальные занятия</li>
@@ -434,7 +457,7 @@ footer{padding:32px 0 48px;font-size:15px;border-top:1px solid var(--oat)}
       <li><div><b>Индивидуальная консультация</b><small>50&nbsp;минут, очно в Санкт-Петербурге</small></div><span class="price">4&nbsp;000&nbsp;₽</span></li>
       <li><div><b>Онлайн-консультация</b><small>50&nbsp;минут, по видеосвязи</small></div><span class="price">4&nbsp;000&nbsp;₽</span></li>
       <li><div><b>Парная консультация</b><small>90&nbsp;минут</small></div><span class="price">7&nbsp;000&nbsp;₽</span></li>
-      <li><div><b>Встреча с ребёнком или родителями</b><small><span class="todo">уточнить цену и длительность</span></small></div><span class="price">—</span></li>
+      <li><div><b>Встреча с ребёнком или родителями</b><small>Стоимость и длительность уточните при записи</small></div><a href="https://t.me/sophie_kanina">Уточнить в Telegram</a></li>
     </ul>
     <div class="rules">
       <div><h3>Оплата</h3><p style="margin:0">После встречи, онлайн.</p></div>
@@ -486,7 +509,7 @@ footer{padding:32px 0 48px;font-size:15px;border-top:1px solid var(--oat)}
   <div class="wrap">
     <div>
       <h2 id="contacts-h">Чтобы записаться, напишите мне в Telegram</h2>
-      <p class="lead">Коротко расскажите, что вас беспокоит, и мы договоримся о времени первой встречи. Очные встречи проходят в Санкт-Петербурге. <span class="todo">уточнить: адрес</span></p>
+      <p class="lead">Коротко расскажите, что вас беспокоит, и мы договоримся о времени первой встречи. Очные встречи проходят в Санкт-Петербурге.</p>
       <ul class="contact-list">
         <li><a class="main" href="https://t.me/sophie_kanina"><b>Telegram</b><span>Самый быстрый способ связи</span></a></li>
         <li><a href="tel:+79110245530"><b>+7 911 024-55-30</b><span>Во время встреч я не беру трубку. Напишите, и я перезвоню</span></a></li>
@@ -507,12 +530,6 @@ footer{padding:32px 0 48px;font-size:15px;border-top:1px solid var(--oat)}
   </div>
 </footer>
 
-<a class="btn mobile-cta" href="https://t.me/sophie_kanina">Записаться в Telegram</a>
-<script>
-(function(){var b=document.querySelector('.mobile-cta');if(!b||!('IntersectionObserver' in window)){if(b)b.classList.add('show');return}
-var vis={};var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id||'hero']=e.isIntersecting});b.classList.toggle('show',!vis.hero&&!vis.contacts)});
-io.observe(document.querySelector('.hero .btn'));io.observe(document.getElementById('contacts'))})();
-</script>
 <script>
 (function(){if(!document.documentElement.classList.contains('motion'))return;
 function hasPol(el){return el.classList.contains('pol')||!!el.querySelector('.pol')}
