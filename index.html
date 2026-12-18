@@ -128,7 +128,7 @@ section{padding:88px 0;position:relative;overflow-x:clip}
 .facts li::before{content:"";position:absolute;left:0;top:1.3em;width:14px;height:1px;background:#fff}
 .collage{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
 .collage .pol:nth-child(2){margin-top:44px}
-.collage .pol:nth-child(3){margin-top:-30px}
+.collage{align-items:start;row-gap:42px}.collage .pol:nth-child(4){margin-top:44px}
 @media (max-width:900px){.about .wrap{grid-template-columns:1fr;gap:48px}.collage .pol:nth-child(n+3){display:none}.collage .pol:nth-child(2){margin-top:28px}}
 
 /* кому помогаю */
@@ -152,7 +152,6 @@ section{padding:88px 0;position:relative;overflow-x:clip}
 @media (max-width:900px){.aud-head{grid-template-columns:1fr;gap:36px}.teen-pic{display:none}}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;padding:0;margin:0}
 .cards li{background:var(--ivory-2);border:1px solid var(--oat);padding:22px 22px 24px;font-size:17px;line-height:1.5}
-.cards li:nth-child(4n+2){background:var(--denim);border-color:var(--denim);color:#fff}
 .cards li::before{content:"";display:block;width:28px;height:1px;background:currentColor;opacity:.6;margin-bottom:14px}
 @media (max-width:900px){.cards{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.cards,.light .cards{grid-template-columns:1fr;gap:0;border-top:1px solid var(--oat)}
@@ -160,7 +159,6 @@ section{padding:88px 0;position:relative;overflow-x:clip}
   .cards li::before{position:absolute;left:0;top:1.3em;width:14px;margin:0;background:var(--cranberry);opacity:1}}
 .light{background:var(--ivory-2) var(--paper)}
 .light .cards li{background:var(--ivory)}
-.light .cards li:nth-child(4n+2){background:var(--denim)}
 
 .faq{max-width:840px;margin:48px auto 0}
 .faq h3{margin-bottom:12px}
@@ -181,7 +179,7 @@ section{padding:88px 0;position:relative;overflow-x:clip}
 .steps h3{font-size:21px}
 @media (max-width:900px){.steps{grid-template-columns:1fr}}
 
-.teen-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;margin-top:8px}
+.teen-grid{display:grid;grid-template-columns:54fr 46fr;gap:36px;margin-top:8px}
 .teen-grid h3{color:#fff}
 .dash,.teen-grid ul,.faq .ans ul{list-style:none;padding:0;border-top:1px solid var(--oat)}
 .dash li,.teen-grid li,.faq .ans li{position:relative;padding:10px 0 10px 26px;border-bottom:1px solid var(--oat);line-height:1.5}
@@ -281,6 +279,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
 @media print{.motion .rv,.motion .pol{opacity:1!important;animation:none!important}}
 </style>
 <script>/* моушн включается только при поддержке браузером и без «Уменьшения движения» */if('IntersectionObserver' in window&&window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+<link rel="stylesheet" href="album.css">
 </head>
 <body>
 
@@ -288,14 +287,14 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
   <div class="wrap">
     <a class="brand" href="#">Софья Канина</a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#adults">Взрослым</a>
-      <a href="#kids">Детям</a>
-      <a href="#teens">Подросткам</a>
+      <a href="#directions">Для кого</a>
+      <a href="#about">Обо мне</a>
+      <a href="#first">Встреча</a>
       <a href="#prices">Цены</a>
       <a href="#faq">Вопросы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="btn btn-sm" href="https://t.me/sophie_kanina">Записаться</a>
+    <a class="btn btn-sm" href="#contacts">Записаться</a>
   </div>
 </header>
 
@@ -305,13 +304,13 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
     <div>
       <p class="eyebrow">Психолог-психоаналитик</p>
       <h1><span>Софья</span> <span>Канина</span></h1>
-      <p class="lead">Помогаю взрослым, подросткам и детям с&nbsp;7&nbsp;лет разобраться, что <b>мешает</b> жить так, как хочется. Без быстрых советов и готовых техник: вместе ищем, откуда берётся тревога и почему повторяются одни и те же истории.</p>
+      <p class="lead">Работаю со взрослыми, подростками и детьми с&nbsp;7&nbsp;лет. Вместе разбираемся, откуда берётся тревога и почему в отношениях повторяются одни и те же истории.</p>
       <ul class="chips">
-        <li>Санкт-Петербург и онлайн</li>
-        <li>50&nbsp;минут</li>
-        <li>4&nbsp;000&nbsp;₽</li>
+        <li>Санкт-Петербург, м. «Лесная» и онлайн</li>
+        <li>Индивидуально · 50 минут · 4&nbsp;000&nbsp;₽</li>
+
       </ul>
-      <a class="btn" href="https://t.me/sophie_kanina">Записаться в Telegram</a>
+      <div class="actions"><a class="btn" href="https://t.me/sophie_kanina">Записаться в Telegram</a> <a href="mailto:SophieDorofeev@yandex.ru">Написать на почту</a></div>
       <span class="cta-note">Отвечаю в течение дня</span>
     </div>
     <div class="hero-pics">
@@ -319,12 +318,21 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
     </div>
   </div>
 </section>
-
+<section class="light" id="directions" aria-labelledby="doors-h">
+  <div class="wrap center">
+    <h2 id="doors-h">С кем я работаю</h2>
+    <div class="doors">
+      <a class="door" href="#adults"><figure class="pol wide tl"><img src="images/adults-armchair.webp" alt="" loading="lazy" width="900" height="616"></figure><div><h3>Взрослым</h3><p>Тревога, отношения, потеря себя</p><span class="more" aria-hidden="true">Подробнее <span>→</span></span></div></a>
+      <a class="door" href="#kids"><figure class="pol wide ts"><img src="images/kids-table.webp" alt="" loading="lazy" width="900" height="616"></figure><div><h3>Родителям и детям</h3><p>Дети с&nbsp;7&nbsp;лет: игра, рисунок, разговор</p><span class="more" aria-hidden="true">Подробнее <span>→</span></span></div></a>
+      <a class="door" href="#teens"><figure class="pol wide tr"><img src="images/teens-headphones.webp" alt="" loading="lazy" width="900" height="616"></figure><div><h3>Подросткам</h3><p>Если тебе от&nbsp;12 до&nbsp;18 лет</p><span class="more" aria-hidden="true">Подробнее <span>→</span></span></div></a>
+    </div>
+  </div>
+</section>
 <section class="about denim on-dark" id="about" aria-labelledby="about-h">
   <div class="wrap">
     <div>
-      <h2 id="about-h">Как я работаю</h2>
-      <p class="lead">Я не «чиню» людей. Мы вместе разбираемся, что мешает вам жить так, как хочется.</p>
+      <h2 id="about-h">Обо мне</h2>
+      <p class="lead">Мне важно, чтобы на встрече вы могли говорить о том, что вас волнует, даже если пока трудно подобрать слова.</p>
       <ul class="facts">
         <li>Высшее психологическое образование: Санкт-Петербургский государственный институт психологии и социальной работы, 2025, диплом с&nbsp;отличием</li>
         <li>Работаю психологом больше 3&nbsp;лет</li>
@@ -341,19 +349,32 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
     </div>
   </div>
 </section>
-
-<section aria-labelledby="doors-h">
-  <div class="wrap center">
-    <h2 id="doors-h">С чем можно ко мне обратиться</h2>
-    <div class="doors">
-      <a class="door" href="#adults"><figure class="pol wide tl"><img src="images/adults-armchair.webp" alt="" loading="lazy" width="900" height="616"></figure><div><h3>Взрослым</h3><p>Тревога, отношения, потеря себя</p><span class="more" aria-hidden="true">Подробнее <span>→</span></span></div></a>
-      <a class="door" href="#kids"><figure class="pol wide ts"><img src="images/kids-table.webp" alt="" loading="lazy" width="900" height="616"></figure><div><h3>Родителям и детям</h3><p>Дети с&nbsp;7&nbsp;лет: игра, рисунок, разговор</p><span class="more" aria-hidden="true">Подробнее <span>→</span></span></div></a>
-      <a class="door" href="#teens"><figure class="pol wide tr"><img src="images/teens-headphones.webp" alt="" loading="lazy" width="900" height="616"></figure><div><h3>Подросткам</h3><p>Если тебе от&nbsp;12 до&nbsp;18 лет</p><span class="more" aria-hidden="true">Подробнее <span>→</span></span></div></a>
+<section id="first"><div class="wrap">
+<h2 class="center">Как проходит первая встреча</h2>
+<ol class="steps">
+<li><h3>Знакомимся</h3><p>Вы рассказываете, что привело вас ко мне. Если пока трудно начать, я помогу вопросами.</p></li>
+<li><h3>Разбираемся вместе</h3><p>Обсуждаем, что беспокоит вас сейчас и чего вы ждёте от наших встреч.</p></li>
+<li><h3>Выбираем формат</h3><p>Вы сможете задать вопросы и решить, хотите ли продолжать. Если да, договоримся о времени и частоте встреч.</p></li>
+</ol>
+<p class="center">Перед знакомством с ребёнком я встречаюсь с его родителями.</p>
+</div></section>
+<section id="prices" aria-labelledby="prices-h">
+  <div class="wrap narrow">
+    <h2 id="prices-h" class="center">Сколько стоит встреча</h2>
+    <p class="price-note">Обычно мы встречаемся раз в неделю в одно и то же время. Для онлайн-встречи понадобится тихое место и стабильная связь.</p>
+    <ul class="formats">
+      <li><div><b>Индивидуальная консультация</b><small>50&nbsp;минут, очно у м. «Лесная»</small></div><span class="price">4&nbsp;000&nbsp;₽</span></li>
+      <li><div><b>Онлайн-консультация</b><small>50&nbsp;минут, по видеосвязи</small></div><span class="price">4&nbsp;000&nbsp;₽</span></li>
+      <li><div><b>Парная консультация</b><small>90&nbsp;минут</small></div><span class="price">7&nbsp;000&nbsp;₽</span></li>
+      <li><div><b>Встреча с ребёнком или родителями</b><small>Стоимость и длительность уточните при записи</small></div><a href="#contacts">Связаться со мной</a></li>
+    </ul>
+    <div class="rules">
+      <div><h3>Отмена или перенос</h3><p style="margin:0">Отменить или перенести встречу бесплатно можно за сутки или раньше.</p></div>
     </div>
   </div>
 </section>
-
-<section id="adults" class="light" aria-labelledby="adults-h">
+<section class="light" id="work"><div class="wrap"><h2>Подробнее о работе</h2><details class="topic" id="adults" name="topic"><summary>Взрослым</summary>
+<section class="light" aria-labelledby="adults-h">
   <div class="wrap">
     <div class="aud-head">
       <div>
@@ -374,14 +395,15 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
     <p style="margin-top:20px">Можно прийти с чем угодно, в том числе с тем, что трудно назвать словами.</p>
 
     <ol class="steps">
-      <li><h3>Первая встреча</h3><p>С первой встречи знакомства. Мы говорим о том, что вас привело, что вас беспокоит, чего вы ждёте от работы. Это разговор: я помогаю сформулировать запрос и понять, подходит ли вам мой подход. По итогам первой встречи мы вместе решаем, продолжаем ли работу и в каком формате.</p></li>
+      <li><h3>Первая встреча</h3><p>Начинаем со знакомства. Мы говорим о том, что вас привело, что вас беспокоит, чего вы ждёте от работы. Это разговор: я помогаю сформулировать запрос и понять, подходит ли вам мой подход. По итогам первой встречи мы вместе решаем, продолжаем ли работу и в каком формате.</p></li>
       <li><h3>Что происходит на встрече</h3><p>Вы говорите о том, что для вас важно: о своих чувствах, мыслях, отношениях, снах, воспоминаниях. Я слушаю, задаю вопросы, обращаю внимание на то, что легко пропустить. Это совместное исследование: мы вместе постепенно понимаем, откуда берутся ваши трудности и как они связаны с вашей историей.</p></li>
       <li><h3>Сколько длится работа</h3><p>Сроков я не обещаю: это зависит от запроса и вашей истории. Мы регулярно обсуждаем, как идёт работа, и вы в любой момент можете предложить что-то изменить.</p></li>
     </ol>
   </div>
 </section>
-
-<section id="kids" aria-labelledby="kids-h">
+</details>
+<details class="topic" id="kids" name="topic"><summary>Родителям и детям</summary>
+<section aria-labelledby="kids-h">
   <div class="wrap">
     <div class="aud-head">
       <div>
@@ -412,8 +434,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
     <div class="note"><h3>Сколько нужно встреч</h3><p style="margin:0">Это зависит от запроса и от ребёнка. Иногда достаточно нескольких встреч, чтобы стало легче, иногда нужна более длительная работа. Я не обещаю «избавить за три сессии», но мы регулярно обсуждаем динамику и вместе решаем, как двигаться дальше.</p></div>
   </div>
 </section>
-
-<section id="teens" class="teal on-dark" aria-labelledby="teens-h">
+</details>
+<details class="topic" id="teens" name="topic"><summary>Подросткам</summary>
+<section class="teal on-dark" aria-labelledby="teens-h">
   <div class="wrap">
     <div class="aud-head">
       <div>
@@ -439,8 +462,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
         <li>Тебе не нужно быть «в форме» или «формулировать проблему». Можно прийти просто с ощущением «мне плохо», и мы начнём с этого.</li>
         <li>Ты можешь сказать «я не хочу об этом говорить», и это будет уважаться.</li>
         <li>Если тебе не понравится со мной работать — это нормально, можно сказать об этом. Я не обижусь.</li>
-      </ul><p>Если ты читаешь это и чувствуешь, что тебе нужна поддержка, скажи об этом родителям или напиши мне. Если трудно подобрать слова, можно написать просто: «мне нужна помощь».</p></div>
+      </ul></div>
     </div>
+    <p class="teen-support">Если ты читаешь это и чувствуешь, что тебе нужна поддержка, скажи об этом родителям или напиши мне. Если трудно подобрать слова, можно написать просто: «мне нужна помощь».</p>
     <div class="help">
       <strong>Если прямо сейчас очень плохо</strong>
       <p style="margin:0 0 6px">Позвони на детский телефон доверия. Это бесплатно, анонимно и круглосуточно.</p>
@@ -448,24 +472,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
           </div>
   </div>
 </section>
-
-<section id="prices" aria-labelledby="prices-h">
-  <div class="wrap narrow">
-    <h2 id="prices-h" class="center">Сколько стоит встреча</h2>
-    <p class="price-note">Встреча длится 50&nbsp;минут. Как правило, раз в неделю в одно и то же время. Онлайн тоже можно: важно только тихое место, где вас никто не прервёт, и стабильная связь.</p>
-    <ul class="formats">
-      <li><div><b>Индивидуальная консультация</b><small>50&nbsp;минут, очно в Санкт-Петербурге</small></div><span class="price">4&nbsp;000&nbsp;₽</span></li>
-      <li><div><b>Онлайн-консультация</b><small>50&nbsp;минут, по видеосвязи</small></div><span class="price">4&nbsp;000&nbsp;₽</span></li>
-      <li><div><b>Парная консультация</b><small>90&nbsp;минут</small></div><span class="price">7&nbsp;000&nbsp;₽</span></li>
-      <li><div><b>Встреча с ребёнком или родителями</b><small>Стоимость и длительность уточните при записи</small></div><a href="https://t.me/sophie_kanina">Уточнить в Telegram</a></li>
-    </ul>
-    <div class="rules">
-      <div><h3>Оплата</h3><p style="margin:0">После встречи, онлайн.</p></div>
-      <div><h3>Отмена и перенос</h3><p style="margin:0">Бесплатно отменить или перенести встречу можно не позже чем за сутки.</p></div>
-    </div>
-  </div>
-</section>
-
+</details></div></section>
 <section id="faq" class="light" aria-labelledby="faq-h">
   <div class="wrap">
     <h2 id="faq-h" class="center">Частые вопросы</h2>
@@ -480,11 +487,19 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
     </div>
   </div>
 </section>
-
 <section id="education" aria-labelledby="edu-h">
   <div class="wrap">
     <h2 id="edu-h" class="center">Дипломы и сертификаты</h2>
-    <ul class="edu-list">
+    <div class="edu">
+      <figure class="pol"><a class="zoom" href="images/photos/diploma.webp"><img src="images/photos/diploma.webp" alt="Диплом о высшем профильном образовании" loading="lazy" width="800" height="600"></a><figcaption><span>Диплом</span>Высшее образование</figcaption></figure>
+      <figure class="pol"><a class="zoom" href="images/photos/cert-group-therapy.webp"><img src="images/photos/cert-group-therapy.webp" alt="Сертификат курса «Теория и практика групповой психотерапии»" loading="lazy" width="707" height="1000"></a><figcaption><span>Сертификат</span>Групповая психотерапия</figcaption></figure>
+      <figure class="pol"><a class="zoom" href="images/photos/cert-family.webp"><img src="images/photos/cert-family.webp" alt="Сертификат лекции по семейному консультированию" loading="lazy" width="800" height="565"></a><figcaption><span>Сертификат</span>Семейное консультирование</figcaption></figure>
+      <figure class="pol"><a class="zoom" href="images/photos/cert-teen-conference.webp"><img src="images/photos/cert-teen-conference.webp" alt="Сертификат конференции «Психическое здоровье подростков»" loading="lazy" width="750" height="1000"></a><figcaption><span>Сертификат</span>Психическое здоровье подростков</figcaption></figure>
+      <figure class="pol"><a class="zoom" href="images/photos/cert-suicide-seminar.webp"><img src="images/photos/cert-suicide-seminar.webp" alt="Сертификат семинара о работе с суицидальным поведением у несовершеннолетних" loading="lazy" width="800" height="563"></a><figcaption><span>Сертификат</span>Помощь подросткам при риске суицида</figcaption></figure>
+      <figure class="pol"><a class="zoom" href="images/photos/cert-crisis.webp"><img src="images/photos/cert-crisis.webp" alt="Сертификат вебинара о работе с клиентом в кризисе" loading="lazy" width="574" height="884"></a><figcaption><span>Сертификат</span>Помощь в кризисе</figcaption></figure>
+      <figure class="pol"><a class="zoom" href="images/photos/cert-separation.webp"><img src="images/photos/cert-separation.webp" alt="Сертификат онлайн-конференции о сепарации" loading="lazy" width="633" height="889"></a><figcaption><span>Сертификат</span>Сепарация</figcaption></figure>
+    </div>
+<details class="training"><summary>Образование и курсы по годам</summary>    <ul class="edu-list">
       <li><b>2025</b> Санкт-Петербургский государственный институт психологии и социальной работы, бакалавриат «Психология», диплом с&nbsp;отличием</li>
       <li><b>2026</b> Всероссийская научно-практическая конференция «Психическое здоровье подростков: от саморазрушения к жизнестойкости», Санкт-Петербург</li>
       <li><b>2026</b> Семинар «Особенности работы с суицидальным и аутоагрессивным поведением у несовершеннолетних», СПб ГБУСО «Транзит»</li>
@@ -492,28 +507,17 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
       <li><b>2025</b> Курс «Теория и практика групповой психотерапии» Ирвина Ялома и Молин Лесц, NEWPSY</li>
       <li><b>2023</b> Вебинар «Алгоритмы и технологии работы с эмоциональными состояниями клиента в состоянии кризиса», центр «Метафора»</li>
       <li>Онлайн-конференция «Завершение сепарации как путь к психологической зрелости», центр «Метафора», 16 академических часов</li>
-    </ul>
-    <div class="edu">
-      <figure class="pol"><img src="images/photos/diploma.webp" alt="Диплом о высшем профильном образовании" loading="lazy" width="800" height="600"><figcaption>высшее образование</figcaption></figure>
-      <figure class="pol"><img src="images/photos/cert-group-therapy.webp" alt="Сертификат курса «Теория и практика групповой психотерапии»" loading="lazy" width="707" height="1000"><figcaption>групповая психотерапия</figcaption></figure>
-      <figure class="pol"><img src="images/photos/cert-family.webp" alt="Сертификат лекции по семейному консультированию" loading="lazy" width="800" height="565"><figcaption>семейное консультирование</figcaption></figure>
-      <figure class="pol"><img src="images/photos/cert-teen-conference.webp" alt="Сертификат конференции «Психическое здоровье подростков»" loading="lazy" width="750" height="1000"><figcaption>конференция</figcaption></figure>
-      <figure class="pol"><img src="images/photos/cert-suicide-seminar.webp" alt="Сертификат семинара о работе с суицидальным поведением у несовершеннолетних" loading="lazy" width="800" height="563"></figure>
-      <figure class="pol"><img src="images/photos/cert-crisis.webp" alt="Сертификат вебинара о работе с клиентом в кризисе" loading="lazy" width="574" height="884"></figure>
-      <figure class="pol"><img src="images/photos/cert-separation.webp" alt="Сертификат онлайн-конференции о сепарации" loading="lazy" width="633" height="889"></figure>
-    </div>
-  </div>
+    </ul></details>  </div>
 </section>
-
 <section id="contacts" class="book denim on-dark" aria-labelledby="contacts-h">
   <div class="wrap">
     <div>
-      <h2 id="contacts-h">Чтобы записаться, напишите мне в Telegram</h2>
-      <p class="lead">Коротко расскажите, что вас беспокоит, и мы договоримся о времени первой встречи. Очные встречи проходят в Санкт-Петербурге.</p>
+      <h2 id="contacts-h">Договоримся о встрече?</h2>
+      <p class="lead">Напишите мне в Telegram или на почту. Можно начать с простого «Здравствуйте, хочу записаться». Я отвечу в течение дня.</p><p>Очно в Санкт-Петербурге, м. «Лесная», или онлайн.</p>
       <ul class="contact-list">
         <li><a class="main" href="https://t.me/sophie_kanina"><b>Telegram</b><span>Самый быстрый способ связи</span></a></li>
-        <li><a href="tel:+79110245530"><b>+7 911 024-55-30</b><span>Во время встреч я не беру трубку. Напишите, и я перезвоню</span></a></li>
         <li><a href="mailto:SophieDorofeev@yandex.ru"><b>SophieDorofeev@yandex.ru</b><span>Отвечаю в течение дня</span></a></li>
+        <li><a href="tel:+79110245530"><b>+7 911 024-55-30</b><span>Во время встреч я не беру трубку. Напишите, и я перезвоню</span></a></li>
       </ul>
     </div>
     <figure class="pol tr flowers"><img src="images/dried-flowers.webp" width="896" height="1152" alt="Иллюстрация: букет полевых цветов" loading="lazy"></figure>
@@ -526,15 +530,44 @@ a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-off
     <span>© 2026 Софья Канина, психолог-психоаналитик</span>
     <a href="https://t.me/sophie_kanina">Telegram</a>
     <a href="tel:+79110245530">+7 911 024-55-30</a>
-    <span>Санкт-Петербург и онлайн</span>
+    <a href="mailto:SophieDorofeev@yandex.ru">Электронная почта</a>
   </div>
 </footer>
 
+<dialog aria-label="Просмотр документа"><button type="button" aria-label="Закрыть">×</button><img alt=""></dialog>
+<script>
+const topics = document.querySelectorAll('.topic')
+function showTopic(hash) {
+  const panel = Array.from(topics).find(t => '#' + t.id === hash)
+  if (!panel) return
+  topics.forEach(t => t.open = t === panel)
+  panel.querySelector('summary').focus({preventScroll:true})
+  panel.scrollIntoView({behavior:'instant'})
+}
+document.querySelectorAll('.door').forEach(link => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return
+  event.preventDefault()
+  if (location.hash !== link.hash) history.pushState(null,'',link.hash)
+  showTopic(link.hash)
+}))
+window.addEventListener('hashchange', () => showTopic(location.hash))
+showTopic(location.hash)
+const viewer = document.querySelector('dialog')
+const photo = viewer.querySelector('img')
+document.querySelectorAll('.zoom').forEach(link => link.addEventListener('click', event => {
+  if (!viewer.showModal || event.ctrlKey || event.metaKey) return
+  event.preventDefault()
+  photo.src = link.href
+  photo.alt = link.querySelector('img').alt
+  viewer.showModal()
+}))
+viewer.onclick = event => { if (event.target !== photo) viewer.close() }
+</script>
 <script>
 (function(){if(!document.documentElement.classList.contains('motion'))return;
 function hasPol(el){return el.classList.contains('pol')||!!el.querySelector('.pol')}
 var items=[];
-[].forEach.call(document.querySelectorAll('main section:not(.hero) .wrap'),function(w){
+[].forEach.call(document.querySelectorAll('main > section:not(.hero):not(#work) > .wrap'),function(w){
   [].forEach.call(w.children,function(c){
     if(!hasPol(c)){c.classList.add('rv');items.push(c);return}
     [].forEach.call(c.children,function(g){if(!hasPol(g)){g.classList.add('rv');items.push(g)}});
